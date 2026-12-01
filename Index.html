@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Portfolio | Desarrollo de videojuegos</title>
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
+
+	<style>
+		html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+		body { font-family: 'Inter', sans-serif; color: #12303a; background-color: #fffaea; }
+		h1, h2, h3, h4, h5, .navbar-brand { font-family: 'Chakra Petch', sans-serif; }
+		section { padding: 80px 0; }
+		.fondo-claro { background-color: #f7f0dc; }
+		.titulo-seccion { font-weight: 700; color: #0b2b33; margin-bottom: 40px; border-bottom: 4px solid #1f8a8a; display: inline-block; padding-bottom: 6px; }
+
+		.btn-acento { background-color: #1f8a8a; color: #fffaea; border: none; }
+		.btn-acento:hover { background-color: #0b2b33; color: #fffaea; }
+		.btn-destacado { background-color: #8fd6cc; color: #0b2b33; font-weight: 600; border: none; }
+		.btn-destacado:hover { background-color: #fffaea; color: #0b2b33; }
+		.btn-filtro { background-color: transparent; color: #1f8a8a; border: 2px solid #1f8a8a; }
+		.btn-filtro:hover, .btn-filtro.active { background-color: #1f8a8a; color: #fffaea; }
+		.progress { background-color: #e6dfc8; }
+		.progress-bar { background-color: #1f8a8a; }
+		.badge-acento { background-color: #1f8a8a; color: #fffaea; }
+		.card { background-color: #fffaea; border: 1px solid #e6dfc8; }
+
+		.navbar { background-color: #0b2b33; }
+		.navbar-brand { font-weight: 700; color: #8fd6cc !important; }
+		.navbar .nav-link { color: #fffaea !important; }
+		.navbar .nav-link:hover, .navbar .nav-link.active { color: #8fd6cc !important; }
+
+		#inicio { background: #0b2b33; color: #fffaea; min-height: 100vh; display: flex; align-items: center; padding-top: 70px; }
+		#inicio h1 { font-weight: 700; font-size: 3rem; }
+		#inicio .lead { color: #8fd6cc; font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; line-height: 1.6; }
+
+		.proyecto img, .video-link img { width: 100%; height: 250px; object-fit: cover; transition: transform 0.3s; }
+		.proyecto a, .video-link { display: block; overflow: hidden; position: relative; }
+		.proyecto a:hover img, .video-link:hover img { transform: scale(1.05); }
+		.video-link .bi-play-circle-fill { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3.5rem; color: #fffaea; text-shadow: 0 0 10px rgba(0, 0, 0, 0.6); }
+
+		footer { background-color: #0b2b33; color: #fffaea; padding: 60px 0 20px; }
+		footer a { color: #8fd6cc; }
+		footer a:hover { color: #fffaea; text-decoration: none; }
+		.redes a { font-size: 1.8rem; margin: 0 10px; }
+
+		@keyframes subir { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+		#inicio .container > .row > div > * { animation: subir 0.8s ease backwards; }
+		#inicio h1 { animation-delay: 0.1s !important; }
+		#inicio .lead { animation-delay: 0.35s !important; }
+		#inicio p:not(.lead) { animation-delay: 0.6s !important; }
+		#inicio .btn { animation-delay: 0.85s !important; }
+		.btn-outline-crema { color: #fffaea; border: 2px solid #fffaea; }
+		.btn-outline-crema:hover { background-color: #fffaea; color: #0b2b33; }
+
+		#inicio { position: relative; overflow: hidden; }
+		.pixel { position: absolute; border: 2px solid #8fd6cc; opacity: 0.35; animation: flotar 7s ease-in-out infinite; }
+		.pixel:nth-of-type(1) { width: 50px; height: 50px; top: 18%; right: 12%; }
+		.pixel:nth-of-type(2) { width: 30px; height: 30px; top: 60%; right: 25%; animation-delay: 1.5s; background-color: #1f8a8a; }
+		.pixel:nth-of-type(3) { width: 70px; height: 70px; bottom: 12%; right: 8%; animation-delay: 3s; }
+		.pixel:nth-of-type(4) { width: 20px; height: 20px; top: 30%; right: 35%; animation-delay: 4.5s; background-color: #8fd6cc; }
+		@keyframes flotar { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(90deg); } }
+
+		.navbar { transition: padding 0.3s, box-shadow 0.3s; }
+		.navbar.pequeno { padding-top: 0.3rem; padding-bottom: 0.3rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
+
+		.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+		.reveal.visible { opacity: 1; transform: none; }
+
+		.titulo-seccion { border-bottom: none; position: relative; }
+		.titulo-seccion::after { content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background-color: #1f8a8a; transition: width 0.8s ease 0.3s; }
+		.visible .titulo-seccion::after, .titulo-seccion.visible::after { width: 100%; }
+
+		.proyecto a { transition: transform 0.3s, box-shadow 0.3s; }
+		.proyecto a:hover { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 8px 8px 0 #1f8a8a !important; }
+		.card { transition: transform 0.3s; }
+		.card:hover { transform: translateY(-5px); }
+
+		.btn { transition: transform 0.2s, background-color 0.3s, color 0.3s; }
+		.btn:hover { transform: translateY(-3px); }
+		.redes a { display: inline-block; transition: transform 0.3s; }
+		.redes a:hover { transform: translateY(-8px) scale(1.2); }
+		@keyframes latir { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.2); } }
+		.video-link .bi-play-circle-fill { animation: latir 2s ease-in-out infinite; }
+
+		.progress-bar { transition: width 1.4s ease; }
+
+		@media (max-width: 991px) {
+			#inicio h1 { font-size: 2.6rem; }
+			section { padding: 60px 0; }
+		}
+
+		@media (max-width: 575px) {
+			#inicio h1 { font-size: 1.9rem; }
+			.navbar-brand { white-space: normal; max-width: 75%; font-size: 0.95rem; }
+			}
+	</style>
+</head>
+
+<body data-spy="scroll" data-target="#menu" data-offset="80">
+
+	<header>
+		<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="menu">
+			<div class="container">
+				<a class="navbar-brand" href="#inicio"><i class="bi bi-controller mr-2"></i>FRANCISCO JAVIER HERRERA ROCA</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="menuPrincipal">
+					<ul class="navbar-nav ml-auto">
+						<li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+						<li class="nav-item"><a class="nav-link" href="#proyectos">Renders y capturas</a></li>
+						<li class="nav-item"><a class="nav-link" href="#videos">Vídeos</a></li>
+						<li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+						<li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+						<li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+
+		<section id="inicio">
+			<div class="pixel"></div><div class="pixel"></div><div class="pixel"></div><div class="pixel"></div>
+			<div class="container">
+				<div class="row">
+					<div class="col-12 col-lg-9">
+						<h1>Hola, soy Francisco Javier Herrera Roca</h1>
+						<p class="lead">Estudiante del Grado Superior de Animación 3D, Videojuegos y Entornos Interactivos. Perfil principalmente técnico, orientado a la programación, pero con varias habilidades en lo que se refiere al entorno 3D y 2D.</p>
+						<p>Un portfolio donde se muestran varios proyectos y creaciones propias.</p>
+						<a href="#proyectos" class="btn btn-destacado btn-lg mr-2 mb-2">Ver proyectos</a>
+						<a href="#contacto" class="btn btn-outline-crema btn-lg mb-2">Contacta conmigo</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="proyectos" class="fondo-claro">
+			<div class="container reveal">
+				<h2 class="titulo-seccion">Renders y capturas</h2>
+
+				<div class="mb-4" id="filtros">
+					<button class="btn btn-filtro active mr-2 mb-2" data-filtro="todos">Todos</button>
+					<button class="btn btn-filtro mr-2 mb-2" data-filtro="3d">Renders 3D</button>
+					<button class="btn btn-filtro mb-2" data-filtro="2d">Dibujos 2D</button>
+				</div>
+
+				<div class="row proyecto">
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 item" data-categoria="2d">
+						<a href="Imagenes/Herrera_Javi_Background_Aquarelas.png" class="shadow-sm"><img src="Imagenes/Herrera_Javi_Background_Aquarelas.png" alt="Fondo Pinocho en Acuarelas"></a>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 item" data-categoria="3d">
+						<a href="Imagenes/Herrera_Javi_Cuarto_Render.png" class="shadow-sm"><img src="Imagenes/Herrera_Javi_Cuarto_Render.png" alt="Render 3D de una habitación"></a>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 item" data-categoria="3d">
+						<a href="Imagenes/Herrera_Javi_EscenarioTridimensional_Foto.png" class="shadow-sm"><img src="Imagenes/Herrera_Javi_EscenarioTridimensional_Foto.png" alt="Escenario 3D de un coliseo"></a>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 item" data-categoria="3d">
+						<a href="Imagenes/Herrera_Javi_Herreria.png" class="shadow-sm"><img src="Imagenes/Herrera_Javi_Herreria.png" alt="Render 3D de un yunque y un martillo"></a>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 item" data-categoria="2d">
+						<a href="Imagenes/Herrera_Javi_PersonajeMasc.png" class="shadow-sm"><img src="Imagenes/Herrera_Javi_PersonajeMasc.png" alt="Diseño 2D de personaje masculino"></a>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 item" data-categoria="3d">
+						<a href="Imagenes/Herrera_Javi_Render_Polvo.png" class="shadow-sm"><img src="Imagenes/Herrera_Javi_Render_Polvo.png" alt="Render 3D de un busto con partículas de polvo"></a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="videos">
+			<div class="container reveal">
+				<h2 class="titulo-seccion">Vídeos</h2>
+				<div class="row">
+					<div class="col-12 col-md-6 col-lg-4 mb-4">
+						<div class="card shadow-sm h-100">
+							<a href="https://youtu.be/xTDe9sVxBcY" class="video-link">
+								<img src="" alt="Vídeo 1"><i class="bi bi-play-circle-fill"></i>
+							</a>
+							<div class="card-body"><h5 class="card-title mb-0">Prop Espada</h5></div>
+						</div>
+					</div>
+					<div class="col-12 col-md-6 col-lg-4 mb-4">
+						<div class="card shadow-sm h-100">
+							<a href="https://youtu.be/5iEWaVXDtZc" class="video-link">
+								<img src="" alt="Vídeo 2"><i class="bi bi-play-circle-fill"></i>
+							</a>
+							<div class="card-body"><h5 class="card-title mb-0">Prop Martillo</h5></div>
+						</div>
+					</div>
+					<div class="col-12 col-md-6 col-lg-4 mb-4">
+						<div class="card shadow-sm h-100">
+							<a href="https://youtu.be/_9CQGEzBImw" class="video-link">
+								<img src="" alt="Vídeo 3"><i class="bi bi-play-circle-fill"></i>
+							</a>
+							<div class="card-body"><h5 class="card-title mb-0">Modelo Cabeza</h5></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="sobre-mi" class="fondo-claro">
+			<div class="container reveal">
+				<h2 class="titulo-seccion">Sobre mí</h2>
+				<div class="row">
+					<div class="col-12">
+						<p>Soy Francisco Javier, estudiante del Grado Superior de Animación 3D, Videojuegos y Entornos Interactivos. Soy una persona altamente apasionada por los videojuegos y las narrativas. Me encanta leer y contar historias, y los videojuegos me parecen un método increíble para esto.</p>
+						<p>Me encanta la programación y el game design; no obstante, soy alguien que se adapta rápido a las situaciones que tiene por delante. En mi portfolio enseño principalmente mi trabajo en el ámbito 3D y 2D, pero me suelo decantar más por la programación y la narrativa, así como por el game design.</p>
+
+						<div class="accordion" id="acordeon">
+							<div class="card">
+								<div class="card-header p-0">
+									<button class="btn btn-link btn-block text-left" data-toggle="collapse" data-target="#formacion">Estudios</button>
+								</div>
+								<div id="formacion" class="collapse show" data-parent="#acordeon">
+									<div class="card-body">Estoy terminando el ciclo formativo de grado superior de Animación 3D, Videojuegos y Entornos Interactivos. Este es mi segundo año de los dos necesarios. Centro: IES Profesor Tierno Galván, Alcalá de Guadaíra.</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header p-0">
+									<button class="btn btn-link btn-block text-left" data-toggle="collapse" data-target="#experiencia">Experiencia</button>
+								</div>
+								<div id="experiencia" class="collapse" data-parent="#acordeon">
+									<div class="card-body">
+										<p>Mini-proyectos de clase realizados con empresas del sector:</p>
+										<ul class="mb-0">
+											<li><strong>The Game Kitchen:</strong> creación de un busto basado en la imagen del alumno.</li>
+											<li><strong>Enthariel Games:</strong> ediciones de vídeo y game testing.</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="habilidades">
+			<div class="container reveal">
+				<h2 class="titulo-seccion">Habilidades</h2>
+				<div class="row">
+					<div class="col-12 col-md-6">
+						<h5 class="mb-3">Programación</h5>
+						<p class="mb-1">HTML &amp; CSS</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 75%">75%</div></div>
+						<p class="mb-1">Python</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 60%">60%</div></div>
+						<p class="mb-1">JavaScript</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 50%">50%</div></div>
+					</div>
+					<div class="col-12 col-md-6">
+						<h5 class="mb-3">Software</h5>
+						<p class="mb-1">Visual Studio</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 80%">80%</div></div>
+						<p class="mb-1">Blender</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 60%">60%</div></div>
+						<p class="mb-1">Adobe Premiere Pro</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 60%">60%</div></div>
+						<p class="mb-1">Photoshop</p>
+						<div class="progress mb-3"><div class="progress-bar" style="width: 50%">50%</div></div>
+					</div>
+				</div>
+				<h5 class="mt-3 mb-3">Otras herramientas</h5>
+				<span class="badge badge-acento p-2">Git / GitHub</span>
+				<span class="badge badge-acento p-2">Trello</span>
+			</div>
+		</section>
+	</main>
+
+	<footer id="contacto">
+		<div class="container">
+			<div class="row">
+				<div class="col-12 col-md-6 mb-4">
+					<h3>Contacto</h3>
+					<ul class="list-unstyled">
+						<li class="mb-2"><i class="bi bi-envelope-fill mr-2"></i><a href="mailto:fjh.roca07@gmail.com">fjh.roca07@gmail.com</a></li>
+						<li class="mb-2"><i class="bi bi-telephone-fill mr-2"></i><a href="tel:+34643971966">+34 643 971 966</a></li>
+						<li class="mb-2"><i class="bi bi-geo-alt-fill mr-2"></i>Dos Hermanas, España</li>
+					</ul>
+				</div>
+				<div class="col-12 col-md-6 mb-4 text-md-right">
+					<h3>Sígueme</h3>
+					<div class="redes">
+						<a href="" target="_blank" aria-label="itch.io"><i class="bi bi-joystick"></i></a>
+						<a href="https://github.com/FcJavier1009" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+						<a href="" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+						<a href="https://www.youtube.com/@FcJavier-m5o" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+						<a href="" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+					</div>
+				</div>
+			</div>
+			<hr style="border-color: rgba(255,255,255,0.2)">
+			<p class="text-center small mb-0">&copy; 2026 Fcº Javier Herrera Roca. Todos los derechos reservados.</p>
+		</div>
+	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+
+	<script>
+		$(document).ready(function () {
+
+			$('.proyecto').magnificPopup({ delegate: 'a', type: 'image' });
+
+			$('.video-link').each(function () {
+				var id = $(this).attr('href').match(/(?:youtu\.be\/|v=)([\w-]{11})/)[1];
+				$(this).attr('href', 'https://www.youtube.com/watch?v=' + id);
+				$(this).find('img').attr('src', 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg');
+			});
+
+			$('.video-link').attr('target', '_blank');
+
+			$('#filtros button').click(function () {
+				var filtro = $(this).data('filtro');
+				$('#filtros button').removeClass('active');
+				$(this).addClass('active');
+				if (filtro === 'todos') {
+					$('.item').fadeIn();
+				} else {
+					$('.item').hide();
+					$('.item[data-categoria="' + filtro + '"]').fadeIn();
+				}
+			});
+
+			$('.navbar-nav a').click(function () {
+				$('.navbar-collapse').collapse('hide');
+			});
+
+			$(window).scroll(function () {
+				$('.navbar').toggleClass('pequeno', $(this).scrollTop() > 50);
+			});
+
+			$('.progress-bar').each(function () {
+				$(this).data('ancho', this.style.width).css('width', '0');
+			});
+			function mostrar() {
+				var parteVisible = $(window).scrollTop() + $(window).height() - 80;
+				$('.reveal:not(.visible)').each(function () {
+					if ($(this).offset().top < parteVisible) {
+						$(this).addClass('visible');
+						$(this).find('.progress-bar').each(function () {
+							$(this).css('width', $(this).data('ancho'));
+						});
+					}
+				});
+			}
+			$(window).on('scroll resize', mostrar);
+			mostrar();
+		});
+	</script>
+</body>
+</html>
